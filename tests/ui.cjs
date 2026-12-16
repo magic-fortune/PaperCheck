@@ -100,12 +100,20 @@ const assert=require('node:assert/strict');
   for(const id of ['items','viewport','files','coverage','currentFile']){
     assert.equal(await page.locator('#'+id).textContent(),'');
   }
+  // A new check keeps the stage. The missing citation opens TeX first at camera-ready.
+  assert.equal(await page.locator('#stages input:checked').inputValue(),'final');
   await click('demo');
+  await page.waitForSelector('.source .hit');
+  assert.match(await page.locator('.source .hit').textContent(),/unknown2024/);
+  assert.equal(await page.locator('#sample').getAttribute('hidden'),null);
+  await click('manage');
+  await page.locator('#files button').filter({hasText:'review.pdf'}).click();
   await page.waitForSelector('.sheet canvas');
+  assert.equal(await page.locator('#currentFile').textContent(),'review.pdf');
   await page.locator('#picker').setInputFiles('examples/main.tex');
   await page.waitForSelector('.source');
   assert.equal(await page.locator('#currentFile').textContent(),'main.tex');
-  assert.equal(await page.locator('#sample').isVisible(),false);
+  assert.equal(await page.locator('#sample').evaluate(el=>el.hidden),true);
   await click('clear');
   assert.deepEqual(problems,[]);
   console.log('UI smoke passed');
