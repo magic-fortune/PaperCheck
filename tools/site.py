@@ -2,7 +2,6 @@
 
 from hashlib import sha256
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
