@@ -1,0 +1,25 @@
+name: Import verified PaperCheck history
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Verify and merge PaperCheck 1.4.0
+        run: |
+          echo 'aa7c4c331502b7c7a2326085c2c4725ad3ecc72fdb83500a95ad1c7b86212540  PaperCheck.bundle' | sha256sum -c -
+          git fetch ./PaperCheck.bundle refs/heads/import-source
+          test "$(git rev-parse FETCH_HEAD)" = e4d174b63392d976bf07be893af98e11ca951599
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --allow-unrelated-histories --no-commit FETCH_HEAD
+          git rm PaperCheck.bundle
+          git commit -m 'Import the verified PaperCheck 1.4.0 source tree'
+          git push origin HEAD:main
