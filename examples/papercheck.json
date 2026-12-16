@@ -1,0 +1,13 @@
+{
+  "venue": "isca26",
+  "stage": "initial",
+  "names": [
+    "Morgan Example",
+    "Example University"
+  ],
+  "minFont": 6,
+  "margin": 12,
+  "column": 85,
+  "dpi": 300,
+  "tolerance": 0.00001
+}
