@@ -1,0 +1,92 @@
+{
+  "name": "papercheck",
+  "displayName": "PaperCheck",
+  "publisher": "papercheck-local",
+  "version": "1.4.0",
+  "description": "Offline preflight for papers, PDF metadata, BibTeX, figures and quantitative claims.",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Offline text checks only. Python and optional model requests require a trusted workspace."
+    }
+  },
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "papercheck.check",
+        "title": "Check Current File",
+        "category": "PaperCheck"
+      },
+      {
+        "command": "papercheck.batch",
+        "title": "Check Manuscript Files…",
+        "category": "PaperCheck"
+      },
+      {
+        "command": "papercheck.profile",
+        "title": "Select Conference and Stage…",
+        "category": "PaperCheck"
+      },
+      {
+        "command": "papercheck.open",
+        "title": "Open Paper Review",
+        "category": "PaperCheck"
+      },
+      {
+        "command": "papercheck.model",
+        "title": "Optional AI Review of Current File…",
+        "category": "PaperCheck"
+      },
+      {
+        "command": "papercheck.clear",
+        "title": "Clear Findings",
+        "category": "PaperCheck"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "papercheck.check",
+          "when": "resourceExtname =~ /\\.(tex|bib|log|md|txt|csv|pdf|png|jpe?g|webp)$/i",
+          "group": "papercheck"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "papercheck.check",
+          "when": "editorTextFocus",
+          "group": "papercheck"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PaperCheck",
+      "properties": {
+        "papercheck.python": {
+          "type": "string",
+          "default": "python3",
+          "scope": "machine",
+          "description": "Python 3.10+ environment with papercheck-local installed. Set an absolute path if needed."
+        },
+        "papercheck.names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "Local aliases or institutions to flag in anonymous manuscripts."
+        }
+      }
+    }
+  }
+}

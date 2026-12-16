@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>PaperCheck · Paper review</title>
+<link rel="stylesheet" href="app.css"><link rel="icon" href="mark.svg">
+<script defer src="venues.js"></script><script defer src="checks.js"></script><script defer src="zh.js"></script><script defer src="app.js"></script></head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="symbols"><defs><symbol id="ic-settings" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.4"/><circle cx="16" cy="17" r="2.4"/></symbol><symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="ic-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="ic-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="ic-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="ic-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zm0 0v5h5M9 12h6m-6 4h4"/></symbol><symbol id="ic-upload" viewBox="0 0 24 24"><path d="M4 15v4q0 1 1 1h14q1 0 1-1v-4M12 15V3m-5 5 5-5 5 5"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M4 15v4q0 1 1 1h14q1 0 1-1v-4M12 3v12m-5-5 5 5 5-5"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol><symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="ic-lab" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 1 0 0 18z"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 8h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9V6a2 2 0 0 1 2-2h5l3 4"/></symbol><symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol></defs></svg>
+<header class="mast"><div class="brand"><img src="mark.svg" alt="">PaperCheck</div>
+<div id="nav" class="row" hidden>
+<button id="clear"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg><span data-zh="换一篇">New check</span></button>
+<span class="sample" id="sample" data-zh="示例" hidden>Example</span>
+</div>
+<div class="actions row">
+<button id="demo"><span data-zh="查看示例">Try example</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+<button id="export" hidden><svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg><span data-zh="导出报告">Export report</span></button>
+<i class="separator"></i>
+<button id="lang"><svg class="ic" aria-hidden="true"><use href="#ic-globe"/></svg><span>中文</span></button>
+</div></header>
+<main>
+<section id="start">
+<div class="landing">
+<h1><span data-zh="论文投稿前检查">Check your paper</span><svg viewBox="0 0 134 13" aria-hidden="true"><path d="M3 10Q65 -2 131 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></h1>
+<p data-zh="发现匿名信息泄露、引用错误和排版问题">Catch identity leaks, broken citations and layout issues.</p>
+<div id="drop">
+<svg class="art" viewBox="0 0 300 181" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <linearGradient id="page" x1=".1" x2=".8" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#f8f9ff"/></linearGradient>
+  <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafaff"/><stop offset="1" stop-color="#c3c4ff"/></linearGradient>
+  <linearGradient id="violet" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#9286fa"/><stop offset="1" stop-color="#5146ce"/></linearGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="210%"><feDropShadow dx="1" dy="6" stdDeviation="5" flood-color="#4f489e" flood-opacity=".16"/></filter>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#8782d9" stroke-width="2"/></pattern>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M75 132C-1 141 34 95 78 97M218 80C272 44 296 104 246 119" fill="none" stroke="#aeafe1" stroke-width="1.6" stroke-dasharray="3 6"/>
+<g fill="#8884eb"><path d="M57 37Q59 48 68 49Q58 51 57 61Q56 51 46 49Q56 47 57 37M241 27Q242 35 250 36Q242 37 241 45Q240 37 232 36Q240 35 241 27"/><circle cx="75" cy="25" r="2.3"/><circle cx="270" cy="107" r="2"/></g>
+<path d="M37 80h9m-4.5-4.5v9M249 138h10m-5-5v10" stroke="#bbb5fc" stroke-width="2.2"/>
+<g filter="url(#soft)">
+<g transform="rotate(-17 131 93)">
+<rect x="83" y="32" width="93" height="122" rx="6" fill="#d4d4fc" stroke="#8e91d3" stroke-width="1.5"/>
+<path d="M91 43h64v100H91z" fill="url(#hatch)" opacity=".8"/>
+</g>
+<g transform="rotate(13 164 84)">
+<rect x="123" y="23" width="90" height="125" rx="5" fill="#eeefff" stroke="#9294cf" stroke-width="1.4"/>
+<path d="M150 34h53m-45 6h45m-45 6h45m-45 6h35" stroke="#b2b2e9" stroke-width="2.5"/>
+</g>
+<g transform="rotate(-6 146 82)">
+<path d="M101 14H177L198 35V144Q198 150 192 150H101Q95 150 95 144V20Q95 14 101 14Z" fill="url(#page)" stroke="#686baf" stroke-width="1.6"/>
+<path d="M177 14v16q0 5 5 5h16" fill="#d0d2ff" stroke="#686baf" stroke-width="1.5"/>
+<path d="M112 32h42" stroke="#444875" stroke-width="5.5"/>
+<path d="M112 43h58m-58 6h38" stroke="#bbbedb" stroke-width="2.8"/>
+<path d="M111 61h31v30h-31z" fill="#efeeff"/>
+<path d="M117 86v-9m9 9V66m9 20V72" stroke="#867de7" stroke-width="5"/>
+<path d="M151 65h28m-28 7h28m-28 7h18M111 101h67m-67 8h53m-53 8h65m-65 8h36" stroke="#bcbfdd" stroke-width="2.8"/>
+<path d="M111 109h28" stroke="#9586ff" stroke-width="6" opacity=".52"/>
+</g></g>
+<g filter="url(#soft)">
+<path d="m211 126 19 21" stroke="#363171" stroke-width="10"/>
+<path d="m220 136 19 21" stroke="#38347c" stroke-width="17"/>
+<path d="m220 136 19 21" stroke="url(#violet)" stroke-width="13"/>
+<path d="m222 134 16 18" stroke="#c3bcff" stroke-width="2.2"/>
+<circle cx="188" cy="101" r="39" fill="url(#violet)" stroke="#413c92" stroke-width="2"/>
+<circle cx="188" cy="101" r="31.7" fill="url(#lens)" stroke="#403881" stroke-width="1.5"/>
+<path d="M163 96q3-15 18-20" fill="none" stroke="white" stroke-width="4"/>
+<path d="m173 102 10 10 21-23" fill="none" stroke="#5145cd" stroke-width="6.5"/>
+</g></g></svg>
+<button id="open" class="primary"><svg class="ic" aria-hidden="true"><use href="#ic-upload"/></svg><span data-zh="选择文件">Choose files</span></button>
+<div data-zh="或将论文和附件拖到这里">or drop your paper and supporting files here</div>
+<small>PDF &nbsp;·&nbsp; LaTeX &nbsp;·&nbsp; BibTeX &nbsp;·&nbsp; CSV &nbsp;·&nbsp; PNG</small>
+</div>
+<div id="homeTools" class="row">
+<button id="profile" class="profile" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#ic-settings"/></svg><span id="profileLabel"></span><svg class="ic" aria-hidden="true"><use href="#ic-down"/></svg></button>
+<span class="local"><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg><span data-zh="仅在本机处理">Processed locally</span></span>
+</div>
+</div>
+</section>
+<input hidden id="picker" type="file" multiple accept=".tex,.bib,.pdf,.csv,.txt,.md,.log,.png,.jpg,.jpeg,.webp,.sty,.cls">
+<section id="workspace" hidden>
+<section class="reader">
+<div class="readerhead row">
+<button id="manage"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg><span id="currentFile"></span><svg class="ic" aria-hidden="true"><use href="#ic-down"/></svg></button>
+<div id="pager" class="row">
+<button id="prev" aria-label="Previous page"><svg class="ic" aria-hidden="true"><use href="#ic-prev"/></svg></button><span id="position"></span><button id="next" aria-label="Next page"><svg class="ic" aria-hidden="true"><use href="#ic-next"/></svg></button>
+</div>
+<button id="fig"><svg class="ic" aria-hidden="true"><use href="#ic-lab"/></svg><span data-zh="印刷预览">Print preview</span></button></div>
+<div id="viewport" tabindex="0"></div>
+</section>
+<section class="review">
+<div class="reviewHead">
+<div class="row"><h2 data-zh="检查结果">Findings</h2><button id="tune" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#ic-settings"/></svg><span></span></button></div>
+<div id="scope"></div>
+<div id="counts" class="row"></div>
+</div>
+<div id="items"></div>
+<button id="limitations"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg><span data-zh="查看检查范围与限制">Coverage and limitations</span></button>
+</section>
+</section>
+</main>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<div class="row dialogTitle"><button type="button" id="back" hidden><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg></button>
+<h2 id="venueTitle" data-zh="选择会议" hidden>Choose conference</h2>
+<h2 id="settingsTitle" data-zh="检查设置">Review settings</h2><button class="x" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+<section id="venuePicker" hidden>
+<div class="finder row"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+<input type="search" id="venueSearch" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="venueList" aria-expanded="true">
+<span id="venueCount" aria-live="polite"></span></div>
+<div id="venueList" role="listbox" aria-labelledby="venueTitle"></div>
+<div id="noVenues" role="status" class="empty" data-zh="未找到会议。试试会议简称、领域或年份。" hidden>No matching conference. Try an acronym, field or year.</div>
+</section>
+<form id="preferences">
+<label id="venueCaption" for="chooseVenue" data-zh="投稿会议">Conference</label><input type="hidden" id="venue">
+<button type="button" id="chooseVenue" aria-labelledby="venueCaption venueLabel"><span id="venueLabel"></span><svg class="ic" aria-hidden="true"><use href="#ic-next"/></svg></button>
+<fieldset id="stage"><legend data-zh="稿件阶段">Manuscript stage</legend><div id="stages"></div></fieldset>
+<div class="note" aria-live="polite">
+<div id="ruleHeading"><b id="mode"></b><span id="manual" hidden data-zh="自定义">Custom</span></div>
+<div id="pageRule"></div><div id="reason"></div>
+<div id="overrideHint" hidden></div>
+<div class="ruleLinks"><a id="guide" target="_blank" rel="noreferrer noopener"></a><a id="extraGuide" target="_blank" rel="noreferrer noopener" hidden></a></div></div>
+<details id="controls"><summary data-zh="匿名设置、作者与检查阈值">Identity, authors &amp; thresholds</summary>
+<label for="policy" data-zh="匿名要求">Author identity</label><select id="policy"><option value="auto" data-zh="跟随会议与阶段">Use conference and stage</option><option value="blind" data-zh="检查匿名性">Check anonymity</option><option value="open" data-zh="允许显示作者">Allow named authors</option></select>
+<label for="names" data-zh="姓名、单位或别名，每行一项">Names, affiliations or aliases, one per line</label>
+<textarea id="names" rows="3" placeholder="Morgan Example"></textarea>
+<div class="two">
+<div><label for="limit" data-zh="正文页数上限">Page limit</label><input id="limit" aria-describedby="limitHint" type="number" min="0" max="999"></div>
+<div><label for="column" data-zh="栏宽 mm">Column · mm</label><input id="column" type="number" min="10" max="500" value="85"></div>
+<div><label for="minFont" data-zh="最小字号 pt">Min type · pt</label><input id="minFont" type="number" min="0" max="80" value="6"></div>
+<div><label for="dpi" data-zh="最低 DPI">Min DPI</label><input id="dpi" type="number" min="0" max="2400" value="300"></div>
+</div><p id="limitHint" data-zh="正文上限留空时跟随会议，填 0 关闭页数检查。">Leave the page limit blank for the preset, or enter 0 to turn off page checks.</p></details>
+<div class="row end"><button id="reset" type="button" data-zh="恢复默认">Reset</button><button id="apply" type="submit" class="primary" data-zh="应用设置">Apply</button></div>
+</form>
+</dialog>
+<dialog id="fileDialog" aria-labelledby="fileTitle">
+<div class="row dialogTitle"><h2 id="fileTitle" data-zh="本次检查的文件">Review files</h2><button class="x" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+<div id="files"></div>
+<button id="add" class="primary"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg><span data-zh="添加文件">Add files</span></button>
+</dialog>
+<dialog id="info" aria-labelledby="coverageTitle">
+<div class="row dialogTitle"><h2 id="coverageTitle" data-zh="检查范围与限制">Coverage and limitations</h2><button class="x" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+<div id="coverage"></div>
+<p data-zh="自动检查可能有遗漏和误报。请核对最终 PDF 和当届官方指南。">Check your final PDF and current conference instructions. Automated checks can miss risks or raise false alarms.</p>
+</dialog>
+<dialog id="lab" aria-labelledby="labTitle">
+<div class="row dialogTitle"><h2 id="labTitle" data-zh="印刷预览">Print preview</h2><button class="x" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+<div class="row tools"><select id="images" aria-label="Artwork"></select>
+<div class="row" id="pdfcontrols" hidden><label for="pageNumber" data-zh="页码">Page</label><input type="number" min="1" id="pageNumber" value="1"></div>
+<select id="simulation" aria-label="Comparison"></select></div>
+<div id="gallery" class="two"></div>
+<p data-zh="色觉模拟仅供参考。单栏预览按当前栏宽和浏览器比例显示。">Vision previews are approximate. Column size follows the selected width and browser zoom.</p>
+<details><summary data-zh="生成 Matplotlib 配色与条纹代码">Get Matplotlib styling code</summary>
+<div class="row tools"><select id="palette" aria-label="Palette"><option>ACM</option><option>Nature</option><option>Science</option><option>IEEE</option></select><div id="swatches"></div><button id="copy" data-zh="复制代码">Copy code</button></div><pre id="snippet"></pre></details></dialog>
+<div id="status" role="status" hidden></div>
+<div id="dragTarget" data-zh="松开以检查文件">Drop to check files</div>
+</body></html>

@@ -1,0 +1,31 @@
+name: PaperCheck preflight
+description: Local-only manuscript checks on a runner with Python and Node
+inputs:
+  path:
+    description: A manuscript or directory inside your checked-out repository
+    required: true
+  venue:
+    description: Conference profile identifier
+    default: isca26
+  stage:
+    description: initial, final or revision (only for supported conferences)
+    default: initial
+  fail-on:
+    description: error, review or never
+    default: error
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python -m pip install "$GITHUB_ACTION_PATH"
+    - shell: bash
+      env:
+        PC_PATH: ${{ inputs.path }}
+        PC_VENUE: ${{ inputs.venue }}
+        PC_STAGE: ${{ inputs.stage }}
+        PC_LEVEL: ${{ inputs.fail-on }}
+      run: |
+        set -eu
+        file="$(realpath -- "$GITHUB_WORKSPACE/$PC_PATH")"
+        case "$file" in "$GITHUB_WORKSPACE"/*) ;; *) echo "Choose a path inside the repository"; exit 2 ;; esac
+        python -I -m papercheck check --venue="$PC_VENUE" --stage="$PC_STAGE" --fail-on="$PC_LEVEL" -- "$file"

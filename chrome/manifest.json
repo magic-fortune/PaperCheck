@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "PaperCheck · Manuscript preflight",
+  "description": "Review local PDFs, TeX, bibliographies and figures. No website access or API key required.",
+  "version": "1.4.0",
+  "action": {
+    "default_title": "Open PaperCheck"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self'; worker-src 'self'"
+  }
+}
